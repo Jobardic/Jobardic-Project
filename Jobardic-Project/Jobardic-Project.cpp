@@ -15,6 +15,9 @@
 #include "UI.h"
 #include "World.h"
 #include "Time.h"
+#include "GameStates.h"
+#include <cstdlib>
+#include "GameState.h"
 
 void PrintDeathScreen(std::string reason);
 
@@ -23,6 +26,7 @@ int main()
 {
     srand(time(0));
 	bool restartGame = true;
+    GameStates gameState = GameStates::Running;
 
     while (restartGame){
         restartGame = false;
@@ -69,6 +73,8 @@ int main()
 
         //std::string playerInput;
         //bool validInput = false;
+
+        GameStates gameState = GameStates::Running;
 
         system("cls");
         std::cout << std::endl;
@@ -128,6 +134,8 @@ int main()
         std::cout << "==== Inventory" << std::endl;
         std::cout << "==== Wait" << std::endl;  // new player action: waiting
         std::cout << "==== Drop" << std::endl;  // new player action: dropping item
+        std::cout << "==== Restart" << std::endl; 
+        std::cout << "==== Quit" << std::endl;  
 		if (world->findLocation(player.getCurrentLocation())->canPlayerSleepHere()) {
             std::cout << "==== Sleep" << std::endl;
 		}
@@ -365,6 +373,10 @@ int main()
             }            
         }
 
+        else if (playerAction == "restart" || playerAction == "quit") {
+            gameState = GameState::warning(playerAction);
+        }
+
         else if (playerAction != "") {
             std::cout << "I don't know what you mean! Try again" << std::endl;
             InputHandler::waitForUser();
@@ -380,7 +392,11 @@ int main()
 			std::cout << "You have run out of energy and can no longer continue your journey." << std::endl;
 			break;
 		}
-    } while (true);
+    } while (gameState == GameStates::Running);
+
+    if (gameState == GameStates::Restart) {
+        restartGame = true;
+    }
 
     if (player.isCharacterDead()) {
 
@@ -417,6 +433,13 @@ int main()
             }
         }
     }
+    else if (gameState == GameStates::Restart) {
+        restartGame = true;
+    }
+    else if (gameState == GameStates::Quit) {
+        //std::exit(0);
+    }
+
 
     delete world;
 	Time::resetTime(); // ensure time is reset for the next game loop if the player chooses to restart
