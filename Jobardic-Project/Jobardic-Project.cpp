@@ -388,12 +388,15 @@ int main()
 			    break;
 		    }
 
-		    if (player.isCharacterExhausted()) {
-			    std::cout << "You have run out of energy and can no longer continue your journey." << std::endl;
-			    break;
-		    }
-        } while (gameState == GameStates::Running);
+		if (player.isCharacterExhausted()) {
+			std::cout << "You have run out of energy and can no longer continue your journey." << std::endl;
+			break;
+		}
+    } while (gameState == GameStates::Running);
 
+    if (gameState == GameStates::Restart) {
+        restartGame = true;
+    }
 
         if (player.isCharacterDead()) {
 
