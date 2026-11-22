@@ -74,7 +74,7 @@ int main()
             //std::string playerInput;
             //bool validInput = false;
 
-            GameStates gameState = GameStates::Running;
+            
 
             system("cls");
             std::cout << std::endl;
