@@ -112,7 +112,7 @@ World::World() {
 
 
     Object* chewtoy = new Object("Chewtoy", "It is your dog's favorite chewtoy, which reminds you that you haven't seen your dog all morning");
-    Object* burger = new Object("Burger", "A delicious burger that can last you a day");
+    Object* burger = new Object("Burger", "A delicious burger that can last you a day", 40);
     Object* dog = new Object("Your Dog", "Your beloved bet you've had for years! His favorite toy is his chewtoy");
     Object* firewood = new Object("Firewood", "Wood that can be used for a long fire for warmth");
     Object* wooden_planks = new Object("Wooden Planks", "Wood that can be used for a fire or to board up your house");
@@ -120,18 +120,18 @@ World::World() {
     Object* fire_axe = new Object("Fire Axe", "A tool that be used to chop wood or as a weapon");
     Object* silver_key = new Object("Silver key", "A key that goes to a lock you think you've seen before");
     Object* half_generator = new Object("Generator", "A half full generator that can be used for warmth for multiple days");
-    Object* cabbage = new Object("Cabbage", "A delicious vegetable you can eat");
-    Object* potato_bag = new Object("Bag of Potatoes", "A starchy plant you can eat for multiple days");
+    Object* cabbage = new Object("Cabbage", "A delicious vegetable you can eat", 20);
+    Object* potato_bag = new Object("Bag of Potatoes", "A starchy plant you can eat for multiple days", 35);
     Object* wallet = new Object("Wallet", "A random wallet with $70 in it! There's no identification inside");
     Object* dog_food_bag = new Object("Dog Food Bag", "A bag of food for your dog!");
     Object* bucket = new Object("Bucket", "A bucket which can be used to collect water from the well.");
-    Object* sandwich = new Object("Sandwich", "A meal that can last you a day");
-    Object* corn_bag = new Object("Bag of Corn", "Some vegetables that can last you a day");
-    Object* rice_bag = new Object("Bag of Rice", "A starch that can last you a day");
-    Object* chicken_bucket = new Object("Bucket of Chicken", "A meal that can last you a day");
-    Object* lo_mein = new Object("Box of Lo Mein", "A meal that can last you a day");
-    Object* broccoli_bag = new Object("Bag of Broccoli", "A vegetable that can last you a day");
-    Object* carrot_bag = new Object("Bag of Carrots", "A vegetable that can last you a day");
+    Object* sandwich = new Object("Sandwich", "A meal that can last you a day", 40);
+    Object* corn_bag = new Object("Bag of Corn", "Some vegetables that can last you a day", 35);
+    Object* rice_bag = new Object("Bag of Rice", "A starch that can last you a day", 30);
+    Object* chicken_bucket = new Object("Bucket of Chicken", "A meal that can last you a day", 50);
+    Object* lo_mein = new Object("Box of Lo Mein", "A meal that can last you a day", 40);
+    Object* broccoli_bag = new Object("Bag of Broccoli", "A vegetable that can last you a day", 30);
+    Object* carrot_bag = new Object("Bag of Carrots", "A vegetable that can last you a day", 25);
     Object* water_bottle = new Object("Bottle of Water", "A plastic bottle of water to quench your thirst");
     Object* iced_tea = new Object("Bottle of Iced Tea", "A bottle of sweet iced tea that can fill your thirst");
     Object* fruit_juice = new Object("Bottle of Fruit Juice", "A bottle of fruit juice that can fill your thirst");
@@ -427,7 +427,7 @@ void World::randomizeLoot(Object** lootArray) { // Iterates over all the locatio
         LOCATION_ENUMS foo = static_cast<LOCATION_ENUMS>(fooInt); //turns the "index" into the enum
         int num = rand();
         if (rand() % 101 < ((findLocation(foo)->getLootChance()) * 100)) { //if random chance is within the % chance of the location, put food there
-            findLocation(foo)->addLocationObject(new Object(lootArray[num % 10]->getName(), lootArray[num % 10]->getDescription())); //assigns a random food to the location
+            findLocation(foo)->addLocationObject(new Object(lootArray[num % 10]->getName(), lootArray[num % 10]->getDescription(), lootArray[num % 10]->getFoodValue())); //assigns a random food to the location
         }
     }
 }

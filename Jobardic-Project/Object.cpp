@@ -4,6 +4,13 @@
 Object::Object(std::string name, std::string description) {
 	Object::name = name;
 	Object::description = description;
+	Object::foodValue = 0;
+}
+
+Object::Object(std::string name, std::string description, int value) {
+	Object::name = name;
+	Object::description = description;
+	Object::foodValue = value;
 }
 
 std::string Object::getName() {
@@ -12,4 +19,8 @@ std::string Object::getName() {
 
 std::string Object::getDescription() {
 	return description;
+}
+
+int Object::getFoodValue() {
+	return foodValue;
 }

@@ -233,23 +233,24 @@ int main()
 
                 std::string playerInventoryAction = InputHandler::getUserInput();
 
-                if (playerInventoryAction == "eat burger") {
-                    bool burgerFound = false;
-
+                if (playerInventoryAction.substr(0,4) == "eat ") {
+                    //bool invEat = true;
+                    bool foodFound = false;
+                    std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4);
                     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-                        if (items[i]->getName() == "Burger") {
-
-                            player.changeFood(25);
+                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) {
+                            player.changeFood(items[i]->getFoodValue());
                             player.removeInventoryObject(i);
                             player.eatTime();   // passes time for eating action
-                            std::cout << "\nYou ate the burger!\n";
-                            burgerFound = true;
+                            std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
+                            foodFound = true;
+                            //invEat = true;
                             break;
                         }
                     }
 
-                    if (!burgerFound) {
-                        std::cout << "You don't have a burger.\n";
+                    if (!foodFound) {
+                        std::cout << "You don't have the right food.\n";
                     }
 
                     InputHandler::waitForUser();
