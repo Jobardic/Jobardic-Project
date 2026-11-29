@@ -233,24 +233,22 @@ int main()
 
                 std::string playerInventoryAction = InputHandler::getUserInput();
 
-                if (playerInventoryAction.substr(0,4) == "eat ") {
-                    //bool invEat = true;
+                if (playerInventoryAction.substr(0,4) == "eat ") { // if the player starts the input with "eat"
                     bool foodFound = false;
-                    std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4);
+                    std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4); // take the name of the food they requested
                     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) {
-                            player.changeFood(items[i]->getFoodValue());
-                            player.removeInventoryObject(i);
+                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) { //search through their inventory if the item name matches the request name AND if the request is a food (foodValue > 0)
+                            player.changeFood(items[i]->getFoodValue()); //update their hunger bar
+                            player.removeInventoryObject(i); //remove the food
                             player.eatTime();   // passes time for eating action
                             std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
                             foodFound = true;
-                            //invEat = true;
-                            break;
+                            break; //return to main screen
                         }
                     }
 
                     if (!foodFound) {
-                        std::cout << "You don't have the right food.\n";
+                        std::cout << "You don't have the right food.\n"; //let them try again
                     }
 
                     InputHandler::waitForUser();

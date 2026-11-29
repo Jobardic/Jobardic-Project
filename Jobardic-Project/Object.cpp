@@ -1,7 +1,7 @@
 #include "Object.h"
 #include <iostream>
 
-Object::Object(std::string name, std::string description) {
+Object::Object(std::string name, std::string description) { //non-food objects with default to having 0 foodValue
 	Object::name = name;
 	Object::description = description;
 	Object::foodValue = 0;
