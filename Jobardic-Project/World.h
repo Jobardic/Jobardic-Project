@@ -89,8 +89,9 @@ public:
 	void outputLocationConnections(LOCATION_ENUMS loc_enum);
 	void placeObjects(Object* object, std::vector<LOCATION_ENUMS> locations, int copies, bool duplicates);
 	
-	void randomizeFood(Object** lootArray);
+	void randomizeLoot(Object** lootArray);
 	Object* foodLoot[10] = {}; //forward declared so it can be referenced in Jobardic-Project.cpp
+	Object* drinkLoot[10] = {}; //forward declared so it can be referenced in Jobardic-Project.cpp
 
 private:
 	void createLocation(LOCATION_ENUMS location_enum, std::string name, std::string description, bool allowsSleep, bool isIndoors, float lootChance); // two bool values are for if the player can sleep, and if the location is indoors
