@@ -149,11 +149,12 @@ World::World() {
     std::unordered_map<World::LOCATION_ENUMS, std::vector<Object*>> weather_report_objects = { 
         {HOME_FRONTPORCH,{weather_report_letter}}
     };
-    StoryEvent* addWeatherReportToMailboxEvent = new StoryEvent(weather_report_time,weather_report_objects, this);
+    StoryEvent* addWeatherReportToMailboxEvent = new StoryEvent(weather_report_time,weather_report_objects, this, 1);
     EventManager::addEvent(addWeatherReportToMailboxEvent);
-    
-    
-    
+
+	int storm_start_time[3] = { 3, 0, 0 }; //Day 3, Hour 0, Minute 0
+    StoryEvent* stormStartEvent = new StoryEvent(storm_start_time, this, 2);
+    EventManager::addEvent(stormStartEvent);
 
     //ToDo: combine the connected location adding & item adding w/ createLocation() function
 
@@ -432,4 +433,11 @@ void World::randomizeLoot(Object** lootArray) { // Iterates over all the locatio
     }
 }
 
+void World::setStorming(bool storming) {
+	storm = storming;
+}
+
+bool World::isStorming() {
+	return storm;
+}
 

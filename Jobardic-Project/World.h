@@ -93,6 +93,9 @@ public:
 	Object* foodLoot[10] = {}; //forward declared so it can be referenced in Jobardic-Project.cpp
 	Object* drinkLoot[10] = {}; //forward declared so it can be referenced in Jobardic-Project.cpp
 
+	void setStorming(bool storming);
+	bool isStorming();
+
 private:
 	void createLocation(LOCATION_ENUMS location_enum, std::string name, std::string description, bool allowsSleep, bool isIndoors, float lootChance); // two bool values are for if the player can sleep, and if the location is indoors
 	void addConnectedLocation(LOCATION_ENUMS loc_enum1, LOCATION_ENUMS loc_enum2);
@@ -144,5 +147,7 @@ private:
 	std::unordered_map<LOCATION_ENUMS, std::vector<LOCATION_ENUMS>> locationConnectionsMap;
 
 	std::unordered_map<LOCATION_ENUMS, Location*> locationEnumToPointer;
+
+	bool storm = false;
 };
 

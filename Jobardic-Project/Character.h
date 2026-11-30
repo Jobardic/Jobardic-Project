@@ -84,7 +84,7 @@ private:
     float characterFood;
 	const int MAX_FOOD = 100;	///< Maximum food a character can have
 	const int MIN_FOOD = 0;		///< Minimum food a character can have
-	const int START_FOOD = 50;	///< Arbitrary starting food for a character
+	const int START_FOOD = 100;	///< Arbitrary starting food for a character
 
 
     // NEW: Water resource

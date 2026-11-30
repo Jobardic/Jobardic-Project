@@ -11,8 +11,9 @@
 class StoryEvent {
 
 public:
-	StoryEvent(std::string desc, Location* location, InputPrompts* inputPrompt);
-	StoryEvent(int time[3],std::unordered_map<World::LOCATION_ENUMS, std::vector<Object*>> objects, World* w);
+	StoryEvent(std::string desc, InputPrompts* inputPrompt);
+	StoryEvent(int time[3],std::unordered_map<World::LOCATION_ENUMS, std::vector<Object*>> objects, World* w, int index);
+	StoryEvent(int time[3], World* w, int index);
 	std::string getDescription();
 	Location* getLocation();
 	InputPrompts* getInputPrompt();
@@ -38,6 +39,8 @@ private:
 	//ToDo / technical debt: make world class static such that storyevent doesn't need to keep track of the world its applying to
 	World* world;
 
+	bool addsObjects = true;
+	int eventIndex;
 };
 
 

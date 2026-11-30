@@ -35,7 +35,7 @@ int main()
         std::string openingDesc = "You wake in your bedroom ready to start the day.\nYou turn on your radio to listen to the news while you get dressed.\n\n\"\033[1mBreaking News : There has been an explosion on the moon. It is as of yet unknown how this event came to be but\nscientists warn that the resulting loss in velocity will cause the moon to descend to earth. Astrophysicists and\nastronauts across the world are working hard to prevent what could be a modern day Chicxulub. Now for the weather...\033[0m\"\n\nYou turn off the radio and stand in disbelief.After the shock has washed over you you decide to get moving. If the\nmoon is really falling you should probably prepare.\n\n";
         Location* start = world->World::findLocation(World::LOCATION_ENUMS::HOME_BACKDOOR);
 
-        StoryEvent* openingSequence = new StoryEvent(openingDesc, start, &opening);
+        StoryEvent* openingSequence = new StoryEvent(openingDesc, &opening);
 
         //===================================================================================================
 
@@ -77,6 +77,9 @@ int main()
         std::cout << "Water: " << player.getWaterCeiling() << " / " << player.getMaxWater() << std::endl;      // substitute for water bar
         std::cout << "Food: " << player.getFoodCeiling() << " / " << player.getMaxFood() << std::endl;         // substitute for food bar
         std::cout << "\n-------------------------------------\n\n";
+        if (world->isStorming() && world->findLocation(player.getCurrentLocation())->getIndoors() == false) {
+			std::cout << "The storm is raging outside! You should find shelter!\n\n";
+        }
 
         if (rand() % 400 == 0) { //refreshes about every 8 days
             world->randomizeLoot(world->foodLoot);
