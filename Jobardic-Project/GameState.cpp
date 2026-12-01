@@ -3,6 +3,8 @@
 #include <string>
 #include <iostream>
 #include "InputHandler.h"
+#include <thread>
+#include <chrono>
 
 #include <windows.h>
 
@@ -40,6 +42,7 @@ GameStates GameState::gameStateTest(std::string userInput) {
 			}
 			else {
 				std::cout << "Please chooose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(10));
 			}
 
 		}
@@ -72,6 +75,7 @@ GameStates GameState::gameStateTest(std::string userInput) {
 			}
 			else {
 				std::cout << "Please chooose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(10));
 			}
 
 		}
