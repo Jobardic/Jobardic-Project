@@ -125,29 +125,29 @@ World::World() {
     Object* half_generator = new Object("\033[4mGenerator\033[0m", "A half full generator that can burn fuel for warmth for multiple days. It smells like diesel.");
     Object* burger_bag = new Object("\033[4mBag of Burgers\033[0m", "A large bag of food that can last you multiple days... \033[1mWho put all these burgers in a bag?\033[0m");
     Object* cabbage = new Object("\033[4mCabbage\033[0m", "A delicious leafy vegetable you can eat, it's high in vitamin C!");
-    Object* potato_sack = new Object("\033[4mBag of Potatoes\033[0m", "A bag of brown starchy plants you can eat for multiple days! They don't taste very good raw though.");
+    Object* potato_bag = new Object("\033[4mBag of Potatoes\033[0m", "A bag of brown starchy plants you can eat for multiple days! They don't taste very good raw though.");
     Object* wallet = new Object("\033[4mWallet\033[0m", "A brown leather wallet with \033[1m$70\033[0m in it! You wonder whose it is but there's no identification inside.");
     Object* dog_food_bag = new Object("\033[4mDog Food Bag\033[0m", "A bag of food for your dog! ... \033[3mIt doesn't taste very good.\033[0m");
 	Object* bucket = new Object("\033[4mBucket\033[0m", "An old metal bucket which can be used to collect water from the well.");
 
    
-    Object* sandwich = new Object("Sandwich", "A meal that can last you a day");
-    Object* corn_bag = new Object("Bag of Corn", "Some vegetables that can last you a day");
-    Object* rice_bag = new Object("Bag of Rice", "A starch that can last you a day");
-    Object* chicken_bucket = new Object("Bucket of Chicken", "A meal that can last you a day");
-    Object* lo_mein = new Object("Box of Lo Mein", "A meal that can last you a day");
-    Object* broccoli_bag = new Object("Bag of Broccoli", "A vegetable that can last you a day");
-    Object* carrot_bag = new Object("Bag of Carrots", "A vegetable that can last you a day");
-    Object* water_bottle = new Object("Bottle of Water", "A plastic bottle of water to quench your thirst");
-    Object* iced_tea = new Object("Bottle of Iced Tea", "A bottle of sweet iced tea that can fill your thirst");
-    Object* fruit_juice = new Object("Bottle of Fruit Juice", "A bottle of fruit juice that can fill your thirst");
-    Object* coffee = new Object("Can of Coffee", "A can of coffee to give you energy for the day");
-    Object* sports_drink = new Object("Sports drink", "A sports drink that can give you energy for the day");
+    Object* sandwich = new Object("\033[4mSandwich\033[0m", "A meal that can last you a day");
+    Object* corn_bag = new Object("\033[4mBag of Corn\033[0m", "Some vegetables that can last you a day");
+    Object* rice_bag = new Object("\033[4mBag of Rice\033[0m", "A starch that can last you a day");
+    Object* chicken_bucket = new Object("\033[4mBucket of Chicken\033[0m", "A meal that can last you a day");
+    Object* lo_mein = new Object("\033[4mBox of Lo Mein\033[0m", "A meal that can last you a day");
+    Object* broccoli_bag = new Object("\033[4mBag of Broccoli\033[0m", "A vegetable that can last you a day");
+    Object* carrot_bag = new Object("\033[4mBag of Carrots\033[0m", "A vegetable that can last you a day");
+    Object* water_bottle = new Object("\033[4mBottle of Water\033[0m", "A plastic bottle of water to quench your thirst");
+    Object* iced_tea = new Object("\033[4mBottle of Iced Tea\033[0m", "A bottle of sweet iced tea that can fill your thirst");
+    Object* fruit_juice = new Object("\033[4mBottle of Fruit Juice\033[0m", "A bottle of fruit juice that can fill your thirst");
+    Object* coffee = new Object("\033[4mCan of Coffee\033[0m", "A can of coffee to give you energy for the day");
+    Object* sports_drink = new Object("\033[4mSports drink\033[0m", "A sports drink that can give you energy for the day");
     Object* foodLoot[10] = { burger, cabbage, potato_bag, sandwich, corn_bag, rice_bag, chicken_bucket, lo_mein, broccoli_bag, carrot_bag };
     //Array of food that is used for loot generation
     Object* drinkLoot[10] = { water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, iced_tea, fruit_juice, coffee, sports_drink };
     //Array of food that is used for loot generation
-    Object* tree_branch = new Object("Tree Branch", "A branch fallen from a tree nearby, could be used as a weapon");
+    Object* tree_branch = new Object("\033[4mTree Branch\033[0m", "A branch fallen from a tree nearby, could be used as a weapon");
 
 
     Object* weather_report_letter = new Object("NOAA Report Letter", "\"WEATHER ADVISORY:\n   Residents are advised to stay indoors and exercise caution for the next 48 hours\n   due to predicted incoming heavy rainfall and thunder\"");
