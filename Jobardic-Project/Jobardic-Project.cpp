@@ -233,23 +233,22 @@ int main()
 
                 std::string playerInventoryAction = InputHandler::getUserInput();
 
-                if (playerInventoryAction == "eat burger") {
-                    bool burgerFound = false;
-
+                if (playerInventoryAction.substr(0,4) == "eat ") { // if the player starts the input with "eat"
+                    bool foodFound = false;
+                    std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4); // take the name of the food they requested
                     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-                        if (items[i]->getName() == "Burger") {
-
-                            player.changeFood(25);
-                            player.removeInventoryObject(i);
+                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) { //search through their inventory if the item name matches the request name AND if the request is a food (foodValue > 0)
+                            player.changeFood(items[i]->getFoodValue()); //update their hunger bar
+                            player.removeInventoryObject(i); //remove the food
                             player.eatTime();   // passes time for eating action
-                            std::cout << "\nYou ate the burger!\n";
-                            burgerFound = true;
-                            break;
+                            std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
+                            foodFound = true;
+                            break; //return to main screen
                         }
                     }
 
-                    if (!burgerFound) {
-                        std::cout << "You don't have a burger.\n";
+                    if (!foodFound) {
+                        std::cout << "You don't have the right food.\n"; //let them try again
                     }
 
                     InputHandler::waitForUser();
