@@ -394,7 +394,7 @@ int main()
 		    }
         } while (gameState == GameStates::Running);
 
-        else if (gameState == GameStates::Restart) {
+        if (gameState == GameStates::Restart) {
             restartGame = true;
         }
 
@@ -433,7 +433,7 @@ int main()
                 }
             }
         }
-        else if (gameState == GameStates::Quit) {
+        if (gameState == GameStates::Quit) {
             return 0;
             std::exit(0);
         }
