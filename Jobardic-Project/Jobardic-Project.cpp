@@ -392,11 +392,18 @@ int main()
 			    std::cout << "You have run out of energy and can no longer continue your journey." << std::endl;
 			    break;
 		    }
+            if (Time::getDay() == 30) {
+                gameState = GameState::testWin(Time::getDay());
+            }
         } while (gameState == GameStates::Running);
 
         if (gameState == GameStates::Restart) {
             restartGame = true;
         }
+
+       // if (gameState == GameStates::Win) {
+        //    gameState = GameState::testWin(Time::getDay());
+       // }
 
         if (player.isCharacterDead()) {
 
