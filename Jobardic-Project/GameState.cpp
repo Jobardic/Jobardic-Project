@@ -98,10 +98,16 @@ GameStates GameState::testWin(int day) {
 
 			if (input == "restart") {
 				gameState = GameState::gameStateTest(input);
+				if (gameState == GameStates::Running) {
+					gameState = GameStates::Null;
+				}
 				OutputDebugStringA("bonk");
 			}
 			else if (input == "quit") {
 				gameState = GameState::gameStateTest(input);
+				if (gameState == GameStates::Running) {
+					gameState = GameStates::Null;
+				}
 				OutputDebugStringA("bonk");
 			}
 			else {
