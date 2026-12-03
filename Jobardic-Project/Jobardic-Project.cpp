@@ -32,7 +32,7 @@ int main()
         InputChoice progress("Type \"Continue\" to Continue");
         std::vector<InputChoice*> choices = { &progress };
         InputPrompts opening(choices);
-        std::string openingDesc = "You wake in your bedroom ready to start the day.\nYou turn on your radio to listen to the news while you get dressed.\n\n\"\033[1mBreaking News : There has been an explosion on the moon. It is as of yet unknown how this event came to be but\nscientists warn that the resulting loss in velocity will cause the moon to descend to earth. Astrophysicists and\nastronauts across the world are working hard to prevent what could be a modern day Chicxulub. Now for the weather...\033[0m\"\n\nYou turn off the radio and stand in disbelief.After the shock has washed over you you decide to get moving. If the\nmoon is really falling you should probably prepare.\n\n";
+        std::string openingDesc = "You wake in your bedroom ready to start the day.\nYou turn on your radio to listen to the news while you get dressed.\n\n\"\033[3mBreaking News : There has been an explosion on the moon. It is as of yet unknown how this event came to be but\nscientists warn that the resulting loss in velocity will cause the moon to descend to earth. Astrophysicists and\nastronauts across the world are working hard to prevent what could be a modern day Chicxulub. Now for the weather...\033[0m\"\n\nYou turn off the radio and stand in disbelief. After the shock has washed over you you decide to get moving.\nIf the moon is really falling you should probably prepare.\n\n";
         Location* start = world->World::findLocation(World::LOCATION_ENUMS::HOME_BACKDOOR);
 
         StoryEvent* openingSequence = new StoryEvent(openingDesc, start, &opening);
@@ -233,23 +233,22 @@ int main()
 
                 std::string playerInventoryAction = InputHandler::getUserInput();
 
-                if (playerInventoryAction == "eat burger") {
-                    bool burgerFound = false;
-
+                if (playerInventoryAction.substr(0,4) == "eat ") { // if the player starts the input with "eat"
+                    bool foodFound = false;
+                    std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4); // take the name of the food they requested
                     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-                        if (items[i]->getName() == "Burger") {
-
-                            player.changeFood(25);
-                            player.removeInventoryObject(i);
+                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) { //search through their inventory if the item name matches the request name AND if the request is a food (foodValue > 0)
+                            player.changeFood(items[i]->getFoodValue()); //update their hunger bar
+                            player.removeInventoryObject(i); //remove the food
                             player.eatTime();   // passes time for eating action
-                            std::cout << "\nYou ate the burger!\n";
-                            burgerFound = true;
-                            break;
+                            std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
+                            foodFound = true;
+                            break; //return to main screen
                         }
                     }
 
-                    if (!burgerFound) {
-                        std::cout << "You don't have a burger.\n";
+                    if (!foodFound) {
+                        std::cout << "You don't have the right food.\n"; //let them try again
                     }
 
                     InputHandler::waitForUser();
