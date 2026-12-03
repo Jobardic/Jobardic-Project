@@ -393,7 +393,7 @@ int main()
 			    break;
 		    }
             if (Time::getDay() == 30) {
-                gameState = GameStates::Win;
+                ameState = GameState::testWin(Time::getDay());
             }
         } while (gameState == GameStates::Running);
 
@@ -401,9 +401,9 @@ int main()
             restartGame = true;
         }
 
-        if (gameState == GameStates::Win) {
-            gameState = GameState::testWin(Time::getDay());
-        }
+       // if (gameState == GameStates::Win) {
+        //    gameState = GameState::testWin(Time::getDay());
+       // }
 
         if (player.isCharacterDead()) {
 
