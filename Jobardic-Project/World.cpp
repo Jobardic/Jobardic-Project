@@ -156,6 +156,10 @@ World::World() {
     StoryEvent* stormStartEvent = new StoryEvent(storm_start_time, this, 2);
     EventManager::addEvent(stormStartEvent);
 
+	int storm_end_time[3] = { 4, 0, 0 }; //Day 4, Hour 0, Minute 0
+    StoryEvent* stormEndEvent = new StoryEvent(storm_end_time, this, 3);
+    EventManager::addEvent(stormEndEvent);
+
     //ToDo: combine the connected location adding & item adding w/ createLocation() function
 
     addConnectedLocation(HOME_BEDROOM, HOME_LIVINGROOM);

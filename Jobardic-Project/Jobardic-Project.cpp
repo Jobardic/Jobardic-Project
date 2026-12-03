@@ -171,7 +171,7 @@ int main()
                     }
                 }    
             }
-			player.lookTime(world->findLocation(player.getCurrentLocation())->getIndoors()); // passes time for looking action
+			player.lookEffects(world->findLocation(player.getCurrentLocation())->getIndoors(), world->isStorming()); // passes time for looking action
         }
 
         else if (playerAction == "fill bucket") {
@@ -244,7 +244,7 @@ int main()
 
                             player.changeFood(25);
                             player.removeInventoryObject(i);
-                            player.eatTime();   // passes time for eating action
+                            player.eatEffects();   // passes time for eating action
                             std::cout << "\nYou ate the burger!\n";
                             burgerFound = true;
                             break;
@@ -278,7 +278,7 @@ int main()
                     else {
                         player.changeWater(40);
                         bucketFilled = false;
-						player.drinkTime();   // passes time for drinking action
+						player.drinkEffects();   // passes time for drinking action
 
                         std::cout << "\nYou drank the water!\n";
                         std::cout << "Your thirst has been restored!\n";
@@ -339,8 +339,6 @@ int main()
 
             std::cout << std::endl;
             std::cout << "Where would you like to move to?" << std::endl;
-            
-
 
             world->outputLocationConnections(player.getCurrentLocation());
             
@@ -356,11 +354,11 @@ int main()
                     } else if (inputLocation == World::CONSTRUCTION_DEPOT_INTERIOR && Time::getDay() < 10) { //if it's not day 10 yet
                         std::cout << "The construction depot isn't open yet, try again" << std::endl;
                     } else {
-                        player.moveTime(world->findLocation(player.getCurrentLocation())->getIndoors()); // passes time for moving action, indoors determined by INITIAL location
+                        player.moveEffects(world->findLocation(player.getCurrentLocation())->getIndoors(), world->isStorming()); // passes time and taxes energy for moving action, indoors determined by INITIAL location
                         player.setCurrentLocation(inputLocation);
                         loop = false;
-                        player.decreaseWater();
-                        player.changeEnergy(-1);
+						//player.decreaseWater();       
+                        //player.changeEnergy(-1);      functionality moved to moveEffects() in Character.cpp
                     }
                 }
                 else {

@@ -90,19 +90,31 @@ bool Character::isCharacterExhausted() {
 	return characterEnergy <= MIN_ENERGY; // returns true if 0 or less
 }
 
-void Character::moveTime(bool fromIndoors) {
-	passTime(0, fromIndoors ? I_MOVE_MINUTES : O_MOVE_MINUTES, false);
+void Character::moveEffects(bool fromIndoors, bool storming) {
+	if (storming && !fromIndoors) {
+		passTime(0, O_MOVE_MINUTES * STORM_TIME_MULT, false);
+		changeEnergy(STORM_ENERGY_TAX);
+	}
+	else {
+		passTime(0, fromIndoors ? I_MOVE_MINUTES : O_MOVE_MINUTES, false);
+		changeEnergy(ENERGY_TAX);
+	}
 }
 
-void Character::lookTime(bool indoors) {
-	passTime(0, indoors ? I_LOOK_MINUTES : O_LOOK_MINUTES, false);
+void Character::lookEffects(bool indoors, bool storming) {
+	if (storming && !indoors) {
+		passTime(0, O_LOOK_MINUTES * STORM_TIME_MULT, false);
+	}
+	else {
+		passTime(0, indoors ? I_LOOK_MINUTES : O_LOOK_MINUTES, false);
+	}
 }
 
-void Character::eatTime() {
+void Character::eatEffects() {
 	passTime(0, EAT_MINUTES, false);
 }
 
-void Character::drinkTime() {
+void Character::drinkEffects() {
 	passTime(0, DRINK_MINUTES, false);
 }
 

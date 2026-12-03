@@ -67,10 +67,10 @@ public:
 	bool isCharacterDead();
 
 	//Moving player action logic from main to character class
-	void moveTime(bool fromIndoors);
-	void lookTime(bool indoors);
-	void eatTime();
-	void drinkTime();
+	void moveEffects(bool fromIndoors, bool storming);
+	void lookEffects(bool indoors, bool storming);
+	void eatEffects();
+	void drinkEffects();
 
 	std::string Sleep(bool canSleep);
 	std::string Wait();
@@ -107,12 +107,16 @@ private:
 	const float SLEEP_MOD = 0.5;		///< Multiplier for food and water loss while sleeping
 
 
-	const int I_MOVE_MINUTES = 1;   ///< Number of minutes it takes to move indoors
-	const int O_MOVE_MINUTES = 5;	///< Number of minutes it takes to move outdoors
-	const int I_LOOK_MINUTES = 1;	///< Number of minutes it takes to look around indoors
-	const int O_LOOK_MINUTES = 5;	///< Number of minutes it takes to look around outdoors
-	const int EAT_MINUTES = 10;		///< Number of minutes it takes to eat
-	const int DRINK_MINUTES = 5;	///< Number of minutes it takes to drink
+	const int I_MOVE_MINUTES = 1;		///< Number of minutes it takes to move indoors
+	const int O_MOVE_MINUTES = 5;		///< Number of minutes it takes to move outdoors
+	const int I_LOOK_MINUTES = 1;		///< Number of minutes it takes to look around indoors
+	const int O_LOOK_MINUTES = 5;		///< Number of minutes it takes to look around outdoors
+	const int EAT_MINUTES = 10;			///< Number of minutes it takes to eat
+	const int DRINK_MINUTES = 5;		///< Number of minutes it takes to drink
+
+	const int ENERGY_TAX = -1;			///< Energy lost per action move / look
+	const int STORM_ENERGY_TAX = -2;	///< Energy lost per action move / look during storm
+	const int STORM_TIME_MULT = 3;		///< Multiplier for time passed during storm (e.g. 1 action = 3x time passed)
 };
 
 
