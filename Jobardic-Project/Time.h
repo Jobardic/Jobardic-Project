@@ -25,7 +25,7 @@ private:
 	static int hour;
 	static int minute;
 	static const int START_HOUR = 22;
-	static const int START_DAY = 29;
+	static const int START_DAY = 1;
 	static const int START_MINUTE = 0;
 	static std::string clockString(int unit); // returns a string with two characters, adding a leading 0 if the unit is less than 10
 public:
