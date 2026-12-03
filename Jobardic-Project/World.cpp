@@ -2,7 +2,11 @@
 #include <iostream>
 #include <unordered_map>
 #include <string>
+#include <random>
+#include <ctime>
 #include <cctype>
+#include "StoryEvent.h"
+#include "EventManager.h"
 
 /*
 * 
@@ -12,6 +16,7 @@
                   placing the objects into specific locations,
 *                 establishing connections between locations which allow player travel between them
 *                 processing and mapping player input to matching locations
+*                 creating story events and adding them to the EventManager
 * 
 * 
 * 
@@ -39,74 +44,122 @@
                         add an entry {"big house",BIG_HOUSE}
                 strings must be unique to their entry
                     e.g {"big house", BIG_HOUSE_ONE},{"big house", BIG_HOUSE_TWO} will not work
-                    but {"big house", BIG_HOUSE},{"bh", BIG_HOUSE} will work.
+                    but {"big house", BIG_HOUSE},{"bh", BIG_HOUSE} will work.                      
 
+	To add objects to the world:
+		1) create a new object in the World() constructor function
+			e.g Object* newObject = new Object("object name", "object description");
+		2) add the desired number copies of the object to the desired locations using the placeObjects() function
+			e.g placeObjects(newObject, {LOCATION_ENUM1, LOCATION_ENUM2}, 2, false);
+				- the first argument is the object pointer
+				- the second argument is a vector of location enums where the object can be placed
+				- the third argument is how many copies of the object to place in random locations from the provided vector
+				- the fourth argument is a bool for if duplicates are allowed (e.g if true, all copies could be placed in one location, if false, each copy will be placed in a different location)
+
+    To add new story events:
+           1) create new story event in World() constructor by adding a new line initalizing it. More details on its parameters in StoryEvent.cpp
+              e.g       StoryEvent* event = new StoryEvent(event_time,event_objects, this);
+          2) add the story event to the EventManager by calling EventManager's addEvent method in the World() constructor
+              e.g        EventManager::addEvent(event);
 */
 
 //World Constructor
 //initializes all locations and objects with their intended data.
 World::World() {
-    createLocation(HOME_BEDROOM, "Home Bedroom", "You are now in your bedroom.", true, true);
-    createLocation(HOME_KITCHEN, "Home Kitchen", "You are now in your kitchen.", false, true);
-    createLocation(HOME_LIVINGROOM, "Home Living Room", "You are now in your living room.", false, true);
-    createLocation(HOME_BATHROOM, "Home Bathroom", "You are now in your bathroom.", false, true);
-    createLocation(HOME_FRONTDOOR, "Home Front Door", "You are now at the front door to your home from the inside", false, true);
-    createLocation(HOME_FRONTPORCH, "Home Front Porch", "You are now outside on your front porch", false, false);
-    createLocation(HOME_BACKDOOR, "Home Back Door", "You are now at the back door to your home from the inside", false, true);
-    createLocation(HOME_BACKYARD, "Home Backyard", "You are now outside in your backyard", false, false);
-    createLocation(SOUTHERN_FOREST_EDGE, "Southern Forest Edge", "You are now standing at the edge of the forest behind your backyard, which is the southern-most area of the forest.", false, false);
-    createLocation(INNER_WOODS, "Inner Woods", "You are now standing in the middle of the forest. It is eerie and quiet.", false, false);
-    createLocation(WESTERN_FOREST_EDGE, "Western Forest Edge", "You are now standing at the western edge of the forest.", false, false);
-    createLocation(EASTERN_FOREST_EDGE, "Eastern Forest Edge", "You are now standing at the eastern edge of the forest.", false, false);
-    createLocation(NORTHERN_FOREST_EDGE, "Northern Forest Edge", "You are now standing at the northern edge of the forest.", false, false);
-    createLocation(HOME_LAWN, "Home Lawn", "The front lawn of your home. You haven't mowed it in a few weeks.", false, false);
-    createLocation(LINCOLN_COURT, "Lincoln Court", "The street you live on. There are a few abandoned houses on it.", false, false);
-    createLocation(THREE_LINCOLN_COURT_FRONT_DOOR, "3 Lincoln Court Front Door", "The front door of one of the abandoned houses on your street.", false, false);
-    createLocation(FOUR_LINCOLN_COURT_FRONT_DOOR, "4 Lincoln Court Front Door", "The front door of one of the abandoned houses on your street.", false, false);
-    createLocation(NORTH_HUESTON_AVE, "North Hueston Ave", "The northern section of the distributary road connected to your street. There are some more abandonded houses here.", false, false);
-    createLocation(TWELVE_HUESTON_AVE_FRONT_DOOR, "12 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave.", false, false);
-    createLocation(FOURTEEN_HUESTON_AVE_FRONT_DOOR, "14 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave.", false, false);
-    createLocation(SOUTH_HUESTON_AVE, "South Hueston Ave", "The northern section of the distributary road connected to your street. There are some more abandonded houses here.", false, false);
-    createLocation(FIVE_HUESTON_AVE_FRONT_DOOR, "5 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave.", false, false);
-    createLocation(THREE_HUESTON_AVE_FRONT_DOOR, "3 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave. It has a silver lock.", false, false);
-    createLocation(THREE_HUESTON_AVE_LIVING_ROOM, "3 Hueston Ave Living Room", "The interior of one of the abandoned houses on Hueston Ave. It is dusty and barren.", false, true);
+
+    createLocation(HOME_BEDROOM, "Home Bedroom", "You stand in your bedroom.\nYour bed is slightly disheveled, why bother making your bed if the moon is really coming down.", true, true, 0.0);
+    createLocation(HOME_KITCHEN, "Home Kitchen", "You stand in your kitchen. The stovetop is cracked.", false, true, 0.0);
+    createLocation(HOME_LIVINGROOM, "Home Living Room", "You stand in your living room. A fine layer of dust is collecting on the coffee table.", false, true, 0.0);
+    createLocation(HOME_BATHROOM, "Home Bathroom", "You stand in your bathroom. The sink doesn't work.", false, true, 0.0);
+    createLocation(HOME_FRONTDOOR, "Home Front Door", "You stand at the front door. You can almost see the other housees through the peephole.", false, true, 0.0);
+    createLocation(HOME_FRONTPORCH, "Home Front Porch", "You step outside onto your front porch. The air is stale and chilly.", false, false, 0.0);
+    createLocation(HOME_BACKDOOR, "Home Back Door", "You stand by the back door. You can see trees through a window.", false, true, 0.0);
+    createLocation(HOME_BACKYARD, "Home Backyard", "You are now outside in your backyard. The trees lining you backyard sway in the wind.", false, false, 0.0);
+    createLocation(SOUTHERN_FOREST_EDGE, "Southern Forest Edge", "You trek through the south edge of the forest. \033[3mYou should be careful not to get lost in here.\003[0m", false, false, 0.0);
+    createLocation(INNER_WOODS, "Inner Woods", "You stand in the middle of the forest. \003[3mIt is eerie and quiet.\033[0m", false, false, 0.0);
+    createLocation(WESTERN_FOREST_EDGE, "Western Forest Edge", "You trek through the western edge of the forest. \033[3mThe shadows between the trees dance to the shuffle of the leaves.\003[0m", false, false, 0.0);
+    createLocation(EASTERN_FOREST_EDGE, "Eastern Forest Edge", "You trek through the eastern edge of the forest. \033[3mThe stones beneath your feet are rough and ragged.\003[0m", false, false, 0.0);
+    createLocation(NORTHERN_FOREST_EDGE, "Northern Forest Edge", "You trek through the northern edge of the forest. \033[3mThe trees seem to twist under the shade of their own foliage.\003[0m", false, false, 0.0);
+    createLocation(HOME_LAWN, "Home Lawn", "You look over your front lawn. \033[3mYou haven't mowed it in a few weeks.\033[0m", false, false, 0.0);
+
+    createLocation(LINCOLN_COURT, "Lincoln Court", "You walk out onto the street. There are a few abandoned houses on it. The street is empty.", false, false, 0.01);
+    createLocation(THREE_LINCOLN_COURT_FRONT_DOOR, "3 Lincoln Court Front Door", "You stand at one of the front doors of one of the abandoned houses on your street.\nYou don't remember who lived here.", false, false, 0.3);
+    createLocation(FOUR_LINCOLN_COURT_FRONT_DOOR, "4 Lincoln Court Front Door", "You stand at one of the front doors of one of the abandoned houses on your street.\nYou don't remember his name.", false, false, 0.4);
+    createLocation(NORTH_HUESTON_AVE, "North Hueston Ave", "You walk down the northern section of the distributary road connected to your street.\nThere are some abandonded houses here. Wind skims the void that kept neighbors apart.", false, false, 0.0);
+    createLocation(TWELVE_HUESTON_AVE_FRONT_DOOR, "12 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\nYou think she used to have lilacs in her garden.", false, false, 0.3);
+    createLocation(FOURTEEN_HUESTON_AVE_FRONT_DOOR, "14 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\nYou notice oil stains on the driveway, you remeber she liked cars.", false, false, 0.5);
+    createLocation(SOUTH_HUESTON_AVE, "South Hueston Ave", "You walk down the southern section of the distributary road connected to your street.\nThere are some more abandonded houses here. The wind produces a familiar note.", false, false, 0.0);
+    createLocation(FIVE_HUESTON_AVE_FRONT_DOOR, "5 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\nYou think his name was Reginald.", false, false, 0.4);
+    createLocation(THREE_HUESTON_AVE_FRONT_DOOR, "3 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\n\033[4mIt has a silver lock.\033[0m", false, false, 0.1);
+    createLocation(THREE_HUESTON_AVE_LIVING_ROOM, "3 Hueston Ave Living Room", "You stand inside 3 Hueston Ave. It is dusty and barren.", false, true, 0.2);
     // ^ This location opens up after you find the silver key
-    createLocation(SIX_HUESTON_AVE_FRONT_DOOR, "6 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave.", false, false);
-    createLocation(ONE_HUESTON_AVE_FRONT_DOOR, "1 Hueston Ave Front Door", "The front door of one of the abandoned houses on Hueston Ave.", false, false);
-    createLocation(EAST_MAIN_STREET, "East Main Street", "The eastern part of the Main Street in your town.", false, false);
-    createLocation(ONE_TWELVE_MAIN_STREET_FRONT_DOOR, "112 Main Street Front Door", "The front door of one of the abandoned houses on Main Street.", false, false);
-    createLocation(ONE_TWELVE_MAIN_STREET_SIDE_DOOR, "112 Main Street Side Door", "The side door of one of the abandoned houses on Main Street.", false, false);
-    createLocation(TOWN_DINER_ENTRANCE, "Town Diner Entrance", "The entrance of the most notable diner in your town.", false, false);
-    createLocation(TOWN_DINER_BACKLOT, "Town Diner Backlot", "The backlot of your town diner. It has parking spaces and a dumpster", false, false);
-    createLocation(WEST_MAIN_STREET, "West Main Street", "The western part of the Main Street in your town.", false, false);
-    createLocation(GROCERY_STORE_ENTRANCE, "Grocery Store Entrance", "The entrance of the main grocery store in your town. It is closed for repairs.", false, false);
-    createLocation(GROCERY_STORE_BACKLOT, "Grocery Store Backlot", "The back of the main grocery store in your town. It has parking spaces and a dumpster", false, false);
-    createLocation(CONSTRUCTION_DEPOT_ENTRANCE, "Construction Depot Entrance", "The entrance to the construction store in your town. It says it should open within the week.", false, false);
-    createLocation(CONSTRUCTION_DEPOT_INTERIOR, "Construction Depot Interior", "The inside of the construction store in your town. It has many useful tools and materials", false, true);
+    createLocation(SIX_HUESTON_AVE_FRONT_DOOR, "6 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\nYou remember they used to have an immaculate lawn.\nThe yellow grass crinkles underfoot.", false, false, 0.4);
+    createLocation(ONE_HUESTON_AVE_FRONT_DOOR, "1 Hueston Ave Front Door", "You stand at one of the front doors of one of the abandoned houses on Hueston Ave.\nYou Wish you got to know her better.", false, false, 0.5);
+    createLocation(EAST_MAIN_STREET, "East Main Street", "You walk down the eastern part of Main Street. You used to know the kids that would loiter here.", false, false, 0.0);
+    createLocation(ONE_TWELVE_MAIN_STREET_FRONT_DOOR, "112 Main Street Front Door", "You stand at one of the front doors of one of the abandoned houses on Main Street.\nYou don't know who lived here.", false, false, 0.2);
+    createLocation(ONE_TWELVE_MAIN_STREET_SIDE_DOOR, "112 Main Street Side Door", "You stand at one of the front doors of one of the abandoned houses on Main Street.\nThe latch is broken.", false, false, 0.2);
+
+    createLocation(TOWN_DINER_ENTRANCE, "Town Diner Entrance", "You view the entrance of the most notable diner in town.\nYou remember the smell that would waft from this place around breakfast. \033[3mThat's gone now.\033[0m", false, false, 0.15);
+    createLocation(TOWN_DINER_BACKLOT, "Town Diner Backlot", "You've come to stand behind the town diner.\nIts parking spaces empty and the dumpster full of rodents scavenging for any leftover scraps.", false, false, 0.5);
+    createLocation(WEST_MAIN_STREET, "West Main Street", "You walk down the western part of the Main Street. You remember walking down Main Street every morning.", false, false, 0.0);
+    createLocation(GROCERY_STORE_ENTRANCE, "Grocery Store Entrance", "You stand to enter the grocery store. It has closed for repairs for a while now.", false, false, 0.15);
+    createLocation(GROCERY_STORE_BACKLOT, "Grocery Store Backlot", "You've come to stand behind the grocery store. Its parking spaces stained with oil and the dumpster leaking.", false, false, 0.5);
+    createLocation(CONSTRUCTION_DEPOT_ENTRANCE, "Construction Depot Entrance", "You stand at the entrance to the construction store. The smell of lumber and oil fills the air.\n\003[4mIt says it should open within the week.\033[0m", false, false, 0.0);
+    createLocation(CONSTRUCTION_DEPOT_INTERIOR, "Construction Depot Interior", "You walk inside the construction depot. Your shoes come down hard on the hard tile floors.\nIt keeps many useful tools and materials in stock.", false, true, 0.0);
     // ^ This location opens after 10 days
-    createLocation(ARCADE_ENTRANCE, "Arcade Entrance", "The entrance of the arcade in your town. You have no desire to go in.", false, false);
-    createLocation(ARCADE_ALLEY, "Arcade Alley", "The alley on the side of the arcade. It is dark and long.", false, false);
-    createLocation(TOWN_PARK, "Town Park", "The main park in your town. It has a playground, garden, and a lot of grass to walk your dog on.", false, false);
-    createLocation(TOWN_GARDEN, "Town Garden", "The town garden has many freshly grown vegetables and fruits, but many are no in season right now.", false, false);
-	createLocation(WATER_WELL, "Water Well", "You are now standing at a water well. You can fill your bucket with fresh water here.", false, false);
+    createLocation(ARCADE_ENTRANCE, "Arcade Entrance", "You stand and look askance at the entrance of the arcade.\nIts games, whose lights and sounds would fill the surrounding alleys, now lie dormant and dark.\n\033[3mYou have no desire to go in.\033[0m", false, false, 0.0);
+    createLocation(ARCADE_ALLEY, "Arcade Alley", "You duck into the alley on the side of the arcade.\nIts dark shadows lap the barrier between itself and the rest of the world.", false, false, 0.2);
+    createLocation(TOWN_PARK, "Town Park", "You walk through a park, it has a playground, garden, and a lot of grass to walk your dog on.\n\033[3mThough, many of the facilities have seen better days.\033[0m", false, false, 0.1);
+    createLocation(TOWN_GARDEN, "Town Garden", "You look upon the town garden. It usually has many freshly grown vegetables and fruits,\nbut it's verdancy has long since gone and many vegetables are not in season right now.\n\033[3mYou doubt they ever will be again.\033[0m", false, false, 0.0);
+	createLocation(WATER_WELL, "Water Well", "You peer into the well, its so deep light doesn't reach the bottom. \033[3mYou can fill a bucket with fresh water here.\033[0m", false, false, 0.0);
 
 
-    Object* chewtoy = new Object("Chewtoy", "It is your dog's favorite chewtoy, which reminds you that you haven't seen your dog all morning");
-    Object* burger = new Object("Burger", "A delicious burger is waiting in the oven");
-    Object* dog = new Object("Your Dog", "Your beloved bet you've had for years! His favorite toy is his chewtoy");
-    Object* firewood = new Object("Firewood", "Wood that can be used for a long fire for warmth");
-    Object* wooden_planks = new Object("Wooden Planks", "Wood that can be used for a fire or to board up your house");
-    Object* coal = new Object("Coal", "Fuel that can be used for a long fire for warmth");
-    Object* fire_axe = new Object("Fire Axe", "A tool that be used to chop wood or as a weapon");
-    Object* silver_key = new Object("Silver key", "A key that goes to a lock you think you've seen before");
-    Object* half_generator = new Object("Generator", "A half full generator that can be used for warmth for multiple days");
-    Object* burger_bag = new Object("Bag of Burgers", "Some food that can last you multiple days");
-    Object* cabbage = new Object("Cabbage", "A delicious vegetable you can eat");
-    Object* potato_sack = new Object("Sack of Potatoes", "A starchy plant you can eat for multiple days");
-    Object* wallet = new Object("Wallet", "A random wallet with $70 in it! There's no identification inside");
-    Object* dog_food_bag = new Object("Dog Food Bag", "A bag of food for your dog!");
-	Object* bucket = new Object("Bucket", "A bucket which can be used to collect water from the well.");
+    Object* chewtoy = new Object("Chewtoy", "It is your dog's favorite cheeseburger chewtoy, which reminds you that you haven't seen your dog in a while.");
+    Object* burger = new Object("Burger", "A delicious burger is waiting in the oven... \033[1mWait. What is a burger doing in the oven?\033[0m", 40);
+    Object* dog = new Object("Your Dog", "Your beloved pet you've had for years! He loves his chewtoy.");
+    Object* firewood = new Object("Firewood", "Wood that can be burned for a long time to generate warmth.");
+    Object* wooden_planks = new Object("Wooden Planks", "Wood that can be burned or used to board up your house.");
+    Object* coal = new Object("Coal", "Fuel that can be burned for a long time.");
+    Object* fire_axe = new Object("Fire Axe", "A tool you can use to chop wood or as a weapon.");
+    Object* silver_key = new Object("Silver key", "A key that shines in the moonlight. \033[3mYou wonder what it unlocks.\033[0m");
+    Object* half_generator = new Object("Generator", "A half full generator that can burn fuel for warmth for multiple days. It smells like diesel.");
+    Object* burger_bag = new Object("Bag of Burgers", "A large bag of food that can last you multiple days... \033[1mWho put all these burgers in a bag?\033[0m");
+    Object* cabbage = new Object("Cabbage", "A delicious leafy vegetable you can eat, it's high in vitamin C!", 20);
+    Object* potato_bag = new Object("Bag of Potatoes", "A bag of brown starchy plants you can eat for multiple days! They don't taste very good raw though.", 35);
+    Object* wallet = new Object("Wallet", "A brown leather wallet with \033[1m$70\033[0m in it! You wonder whose it is but there's no identification inside.");
+    Object* dog_food_bag = new Object("Dog Food Bag", "A bag of food for your dog! ... \033[3mIt doesn't taste very good.\033[0m");
+	Object* bucket = new Object("Bucket", "An old metal bucket which can be used to collect water from the well.");
 
+   
+    Object* sandwich = new Object("Sandwich", "A meal that can last you a day", 40);
+    Object* corn_bag = new Object("Bag of Corn", "Some vegetables that can last you a day", 35);
+    Object* rice_bag = new Object("Bag of Rice", "A starch that can last you a day", 30);
+    Object* chicken_bucket = new Object("Bucket of Chicken", "A meal that can last you a day", 50);
+    Object* lo_mein = new Object("Box of Lo Mein", "A meal that can last you a day", 40);
+    Object* broccoli_bag = new Object("Bag of Broccoli", "A vegetable that can last you a day", 30);
+    Object* carrot_bag = new Object("Bag of Carrots", "A vegetable that can last you a day", 25);
+    Object* water_bottle = new Object("Bottle of Water", "A plastic bottle of water to quench your thirst");
+    Object* iced_tea = new Object("Bottle of Iced Tea", "A bottle of sweet iced tea that can fill your thirst");
+    Object* fruit_juice = new Object("Bottle of Fruit Juice", "A bottle of fruit juice that can fill your thirst");
+    Object* coffee = new Object("Can of Coffee", "A can of coffee to give you energy for the day");
+    Object* sports_drink = new Object("Sports drink", "A sports drink that can give you energy for the day");
+    Object* foodLoot[10] = { burger, cabbage, potato_bag, sandwich, corn_bag, rice_bag, chicken_bucket, lo_mein, broccoli_bag, carrot_bag };
+    //Array of food that is used for loot generation
+    Object* drinkLoot[10] = { water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, iced_tea, fruit_juice, coffee, sports_drink };
+    //Array of food that is used for loot generation
+    Object* tree_branch = new Object("Tree Branch", "A branch fallen from a tree nearby, could be used as a weapon");
+
+
+    Object* weather_report_letter = new Object("NOAA Report Letter", "\"WEATHER ADVISORY:\n   Residents are advised to stay indoors and exercise caution for the next 48 hours\n   due to predicted incoming heavy rainfall and thunder\"");
+    int weather_report_time[3] = { 2,0,0 }; //Day 2, Hour 0, Minute 0
+    std::unordered_map<World::LOCATION_ENUMS, std::vector<Object*>> weather_report_objects = { 
+        {HOME_FRONTPORCH,{weather_report_letter}}
+    };
+    StoryEvent* addWeatherReportToMailboxEvent = new StoryEvent(weather_report_time,weather_report_objects, this);
+    EventManager::addEvent(addWeatherReportToMailboxEvent);
+    
+    
+    
 
     //ToDo: combine the connected location adding & item adding w/ createLocation() function
 
@@ -179,8 +232,8 @@ World::World() {
     addConnectedLocation(SOUTH_HUESTON_AVE, THREE_HUESTON_AVE_FRONT_DOOR);
     addConnectedLocation(THREE_HUESTON_AVE_FRONT_DOOR, SOUTH_HUESTON_AVE);
 
-	addConnectedLocation(HOME_BACKYARD, WATER_WELL);
-	addConnectedLocation(WATER_WELL, HOME_BACKYARD);
+    addConnectedLocation(HOME_BACKYARD, WATER_WELL);
+    addConnectedLocation(WATER_WELL, HOME_BACKYARD);
 
     addConnectedLocation(FIVE_HUESTON_AVE_FRONT_DOOR, THREE_HUESTON_AVE_FRONT_DOOR);
     addConnectedLocation(THREE_HUESTON_AVE_FRONT_DOOR, FIVE_HUESTON_AVE_FRONT_DOOR);
@@ -242,27 +295,29 @@ World::World() {
     addConnectedLocation(NORTHERN_FOREST_EDGE, TOWN_PARK);
     addConnectedLocation(TOWN_PARK, NORTHERN_FOREST_EDGE);
 
+    // NEW: Place objects in the world by calling placeObjects()
+    
+    placeObjects(chewtoy, { HOME_BACKDOOR }, 1, false);
+    placeObjects(burger, { HOME_KITCHEN }, 1, false);
+    placeObjects(dog, { EASTERN_FOREST_EDGE, WESTERN_FOREST_EDGE, NORTHERN_FOREST_EDGE, SOUTHERN_FOREST_EDGE, INNER_WOODS }, 1, false);
+    placeObjects(firewood, { FOUR_LINCOLN_COURT_FRONT_DOOR, FIVE_HUESTON_AVE_FRONT_DOOR }, 2, false);
+    placeObjects(coal, { TWELVE_HUESTON_AVE_FRONT_DOOR }, 1, false);
+	placeObjects(fire_axe, { THREE_HUESTON_AVE_FRONT_DOOR }, 1, false);
+	placeObjects(half_generator, { THREE_HUESTON_AVE_LIVING_ROOM }, 1, false);
+	placeObjects(wooden_planks, { ONE_TWELVE_MAIN_STREET_SIDE_DOOR }, 1, false);
+	placeObjects(dog_food_bag, { GROCERY_STORE_ENTRANCE }, 1, false);
+	placeObjects(silver_key, { GROCERY_STORE_BACKLOT }, 1, false);
+	placeObjects(wallet, { ARCADE_ALLEY }, 1, false);
+	placeObjects(cabbage, { TOWN_GARDEN }, 1, false);
+	placeObjects(bucket, { HOME_BATHROOM }, 1, false);
+	placeObjects(tree_branch, { SOUTHERN_FOREST_EDGE, WESTERN_FOREST_EDGE, EASTERN_FOREST_EDGE, NORTHERN_FOREST_EDGE, INNER_WOODS }, 4, true);
 
-    findLocation(HOME_BACKDOOR)->addLocationObject(chewtoy);
-    findLocation(HOME_KITCHEN)->addLocationObject(burger);
-    findLocation(EASTERN_FOREST_EDGE)->addLocationObject(dog);
-    findLocation(FOUR_LINCOLN_COURT_FRONT_DOOR)->addLocationObject(firewood);
-    findLocation(TWELVE_HUESTON_AVE_FRONT_DOOR)->addLocationObject(coal);
-    findLocation(FIVE_HUESTON_AVE_FRONT_DOOR)->addLocationObject(firewood);
-    findLocation(THREE_HUESTON_AVE_FRONT_DOOR)->addLocationObject(fire_axe);
-    findLocation(THREE_HUESTON_AVE_LIVING_ROOM)->addLocationObject(half_generator);
-    findLocation(ONE_HUESTON_AVE_FRONT_DOOR)->addLocationObject(potato_sack);
-    findLocation(ONE_TWELVE_MAIN_STREET_SIDE_DOOR)->addLocationObject(wooden_planks);
-    findLocation(TOWN_DINER_BACKLOT)->addLocationObject(burger_bag);
-    findLocation(GROCERY_STORE_ENTRANCE)->addLocationObject(dog_food_bag);
-    findLocation(GROCERY_STORE_BACKLOT)->addLocationObject(silver_key);
-    findLocation(ARCADE_ALLEY)->addLocationObject(wallet);
-    findLocation(TOWN_GARDEN)->addLocationObject(cabbage);
-    findLocation(HOME_BATHROOM)->addLocationObject(bucket);
+    randomizeLoot(foodLoot);
+    randomizeLoot(drinkLoot);
 }
 
-void World::createLocation(LOCATION_ENUMS location_enum, std::string name, std::string description, bool allowsSleep, bool isIndoors) {
-    Location* newLocation = new Location(name, description, allowsSleep, isIndoors);
+void World::createLocation(LOCATION_ENUMS location_enum, std::string name, std::string description, bool allowsSleep, bool isIndoors, float lootChance) {
+    Location* newLocation = new Location(name, description, allowsSleep, isIndoors, lootChance);
     locationEnumToPointer.insert_or_assign(location_enum, newLocation);
 }
 
@@ -352,6 +407,16 @@ void World::outputLocationConnections(LOCATION_ENUMS loc_enum) {
     }
 }
 
+void World::placeObjects(Object* object, std::vector<LOCATION_ENUMS> locations, int copies, bool duplicates) {
+    for (int i = 0; i < copies; i++) {
+		int randLocationIndex = rand() % locations.size();
+		LOCATION_ENUMS randLocationEnum = locations[randLocationIndex];
+        findLocation(randLocationEnum)->addLocationObject(object);
+        if (!duplicates && (copies - i) <= locations.size()) {      // extra check just in case function is called with duplicates = false and more copies than locations in vector
+            locations.erase(locations.begin() + randLocationIndex);
+        }
+    }
+}
 
 void World::addConnectedLocation(LOCATION_ENUMS loc_enum1, LOCATION_ENUMS loc_enum2) {
     if (isLocationConnected(loc_enum1,loc_enum2) == false) {                  //IF loc_enum2 isn't already connected to loc_enum1...    (and isLocationConnected already returns false if one or both location enums are invalid)
@@ -359,6 +424,17 @@ void World::addConnectedLocation(LOCATION_ENUMS loc_enum1, LOCATION_ENUMS loc_en
         auto& locationEntry = *locationConnectionsMap.find(loc_enum1);        //    gets the mapping entry we just created OR the already existing entry
         locationEntry.second.push_back(loc_enum2);                            //    adds the second location to the vector
 
+    }
+}
+
+void World::randomizeLoot(Object** lootArray) { // Iterates over all the locations
+    srand(time(0)); //randomizes the chance
+    for (int fooInt = HOME_BEDROOM; fooInt != INVALID_LOCATION; fooInt++) { //Invalid Location must be the last location for this to work
+        LOCATION_ENUMS foo = static_cast<LOCATION_ENUMS>(fooInt); //turns the "index" into the enum
+        int num = rand();
+        if (rand() % 101 < ((findLocation(foo)->getLootChance()) * 100)) { //if random chance is within the % chance of the location, put food there
+            findLocation(foo)->addLocationObject(new Object(lootArray[num % 10]->getName(), lootArray[num % 10]->getDescription(), lootArray[num % 10]->getFoodValue())); //assigns a random food to the location
+        }
     }
 }
 
