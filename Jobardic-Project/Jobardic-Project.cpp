@@ -255,7 +255,7 @@ int main()
                 }
 
                 else if (playerInventoryAction.substr(0, 6) == "drink ") {
-                    if (playerInventoryAction == "drink bucket") {
+                    if (playerInventoryAction == "drink water") {
                         bool hasBucket = false;
                         for (Object* item : player.getInventory()) {
                             if (item->getName() == "Bucket") {
