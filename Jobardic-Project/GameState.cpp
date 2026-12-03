@@ -85,6 +85,38 @@ GameStates GameState::gameStateTest(std::string userInput) {
 	return gameState;
 }
 
+GameStates GameState::testWin(int day) {
+
+	GameStates gameState = GameStates::Null;
+	do {
+		if (day == 30) {
+			std::cout << "\033[1m\033[4mCongratulations!\033[0m\n\nYou have made it to the end of the demo but, the threat of the moon still looms overhead. \nIs survival even possible?\n\n";
+			std::cout << "Restart or Quit?\n\n";
+
+			std::string input = InputHandler::getUserInput();
+
+			if (input == "restart") {
+				gameState = GameState::gameStateTest(input);
+				OutputDebugStringA("bonk");
+			}
+			else if (input == "quit") {
+				gameState = GameState::gameStateTest(input);
+				OutputDebugStringA("bonk");
+			}
+			else {
+				std::cout << "Please chooose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(10));
+			}
+		}
+	} while (gameState == GameStates::Null);
+
+	return gameState;
+
+}
+
+
+
+
 void warning() {
 	std::cout << "\033[41m  \033[40m \033[41m   \033[40m \033[41m   \033[40m \033[41m   \033[40m   \033[41m \033[40m \033[41m  \033[40m \033[41m \033[40m   \033[41m  \033[40m \033[41m  \033[40m \033[41m  \033[40m   \033[41m   \033[40m \033[41m  \n";
 	//                     w                           w             a     a            r      r              n                        n           i     i             n                        n            g     g               !     !                                    

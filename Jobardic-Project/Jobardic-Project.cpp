@@ -398,6 +398,10 @@ int main()
             restartGame = true;
         }
 
+        if (gameState == GameStates::Win) {
+            gameState = GameState::testWin(Time::getDay());
+        }
+
         if (player.isCharacterDead()) {
 
             std::string reason;
