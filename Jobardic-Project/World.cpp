@@ -113,7 +113,7 @@ World::World() {
     createLocation(TOWN_GARDEN, "Town Garden", "You look upon the town garden. It usually has many freshly grown vegetables and fruits,\nbut it's verdancy has long since gone and many vegetables are not in season right now.\n\033[3mYou doubt they ever will be again.\033[0m", false, false, 0.0);
     createLocation(WATER_WELL, "Water Well", "You peer into the well, its so deep light doesn't reach the bottom. \033[3mYou can fill a bucket with fresh water here.\033[0m", false, false, 0.0);
     // South Area unlocks after 5 days
-    createLocation(FENCE_OPENING, "Fence Opening", "The fence behind the diner has a small opening in it, but not enough to climb through \033[3mMaybe it will be more open later in the week.\033[0m", false, false, 0.0);
+    createLocation(FENCE_OPENING, "Fence Opening", "The fence behind the diner has a small opening in it. \033[3mYou wonder if it's big enough to climb through.\033[0m", false, false, 0.0);
     createLocation(NORTH_RIVER_ROAD, "North River Road", "You walk down the northern section of a road south of your town.\nThere are some more abandonded houses here. You can faintly hear a river running.", false, false, 0.0);
     createLocation(TWELVE_RIVER_ROAD_FRONT_DOOR, "12 River Road Front Door", "You stand at the front door of one of the abandoned houses on River Road.\nThis house looks like it's been abandoned for over a year", false, false, 0.05);
     createLocation(RIVER, "River", "The trees make a cool canopy over the river. It is calm and pleasant, with the familiar smell of fish. \033[3mThe thought it will be gone soon is bittersweet.\033[0m", false, false, 0.1);
@@ -122,7 +122,7 @@ World::World() {
     createLocation(TWENTY_TWO_RIVER_ROAD_FRONT_DOOR, "22 River Road Front Door", "You stand at the front door of one of the abandoned houses on River Road.\nIt looks like it's the caretaker of the cemetary, but you can't tell.", false, false, 0.5);
     createLocation(TWENTY_THREE_RIVER_ROAD_FRONT_DOOR, "23 River Road Front Door", "You stand at the front door of one of the abandoned houses on River Road.\nThe windows have dozens of childrens drawings taped to it. \033[3mYou try not to put much thought into it.\033[0m", false, false, 0.6);
     createLocation(CEMETARY, "Cemetary", "It's the town cemetary. The grass is well-cut and the air is somehow cooler here.\nYou don't want to spend too much time here. It brings bad memories", false, false, 0.08);
-    createLocation(TRAIL_ENTRANCE, "Trail Entrance", "It's the entrance to the town trail, which should be open again soon.\nYou wish you hiked it more.", false, false, 0.0);
+    createLocation(TRAIL_ENTRANCE, "Trail Entrance", "It's the entrance to the town trail, it might be open to hike.\nYou wish you hiked it more.", false, false, 0.0);
     // North area unlocks after 8 days
     createLocation(WOODED_TRAIL, "Wooded Trail", "The trail is comforting and well-defined so you don't get lost\nIt's empty except for you", false, false, 0.0);
     createLocation(KELSEY_LANE, "Kelsey Lane", "It's the northern road the trail leads to, which has abandonded houses of its own.\nYou feel like you had a friend who lived here.", false, false, 0.0);
@@ -166,7 +166,7 @@ World::World() {
     Object* drinkLoot[10] = { water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, water_bottle, iced_tea, fruit_juice, coffee, sports_drink };
     //Array of food that is used for loot generation
     Object* tree_branch = new Object("Tree Branch", "A branch fallen from a tree nearby, could be used as a weapon");
-    Object* dead_salmon = new Object("Dead Salmon", "A beached salmon from the side of the river, it's still fresh");
+    Object* dead_salmon = new Object("Dead Salmon", "A beached salmon from the side of the river, it's still fresh",20);
 
 
     Object* weather_report_letter = new Object("NOAA Report Letter", "\"WEATHER ADVISORY:\n   Residents are advised to stay indoors and exercise caution for the next 48 hours\n   due to predicted incoming heavy rainfall and thunder\"");

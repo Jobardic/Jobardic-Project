@@ -255,7 +255,7 @@ int main()
                 }
 
                 else if (playerInventoryAction.substr(0, 6) == "drink ") {
-                    if (playerInventoryAction == "drink water") {
+                    if (playerInventoryAction == "drink water" || playerInventoryAction == "drink water bucket") {
                         bool hasBucket = false;
                         for (Object* item : player.getInventory()) {
                             if (item->getName() == "Bucket") {
@@ -284,9 +284,9 @@ int main()
                         for (int i = 0; i < static_cast<int>(items.size()); i++) {
                             if (InputHandler::normalizeInput(items[i]->getName()) == drinkRequest && items[i]->getFoodValue() == 1) { //search through their inventory if the item name matches the request name AND if the request is a drink (foodValue == 1)
                                 std::cout << "\nYou drank the " << items[i]->getName() << "!\n";
-                                player.changeWater(30); //update their hunger bar
-                                player.removeInventoryObject(i); //remove the food
-                                player.drinkTime();   // passes time for eating action
+                                player.changeWater(30); //update their water bar
+                                player.removeInventoryObject(i); //remove the drink
+                                player.drinkTime();   // passes time for drinking action
                                 drinkFound = true;
                                 break; //return to main screen
                             }
@@ -369,7 +369,7 @@ int main()
                         std::cout << "The construction depot isn't open yet, try again" << std::endl;
                     } else if (inputLocation == World::WOODED_TRAIL && Time::getDay() < 8) { //if it's not day 8 yet
                         std::cout << "The trail isn't open for hikers yet, try again later" << std::endl;
-                    } else if (inputLocation == World::FENCE_OPENING && Time::getDay() < 5) { //if it's not day 5 yet
+                    } else if (inputLocation == World::NORTH_RIVER_ROAD && Time::getDay() < 5) { //if it's not day 5 yet
                         std::cout << "The opening isn't big enough, try again later" << std::endl;
                     } else {
                         player.moveTime(world->findLocation(player.getCurrentLocation())->getIndoors()); // passes time for moving action, indoors determined by INITIAL location
