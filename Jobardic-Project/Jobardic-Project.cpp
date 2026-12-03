@@ -393,7 +393,7 @@ int main()
 			    break;
 		    }
             if (Time::getDay() == 30) {
-                ameState = GameState::testWin(Time::getDay());
+                gameState = GameState::testWin(Time::getDay());
             }
         } while (gameState == GameStates::Running);
 
