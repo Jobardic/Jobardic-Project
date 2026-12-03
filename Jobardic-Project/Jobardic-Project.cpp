@@ -394,6 +394,9 @@ int main()
 		    }
         } while (gameState == GameStates::Running);
 
+        else if (gameState == GameStates::Restart) {
+            restartGame = true;
+        }
 
         if (player.isCharacterDead()) {
 
@@ -429,9 +432,6 @@ int main()
                     std::cout << "Invalid choice. Press R or Q.\n";
                 }
             }
-        }
-        else if (gameState == GameStates::Restart) {
-            restartGame = true;
         }
         else if (gameState == GameStates::Quit) {
             return 0;
