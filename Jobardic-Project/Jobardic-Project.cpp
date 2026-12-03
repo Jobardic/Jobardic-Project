@@ -227,7 +227,7 @@ int main()
                     std::cout << "==== " << item->getName() << "\n";
                 }
 
-                std::cout << "\nType 'Drink Water' to drink from your bucket.";
+                std::cout << "\nType 'Drink [Drink]' to drink from your bucket.";
                 std::cout << "\nType 'Eat [Food]' to eat food."; 
                 std::cout << "\nPress Enter to return.\n";
 
@@ -237,11 +237,11 @@ int main()
                     bool foodFound = false;
                     std::string foodRequest = playerInventoryAction.substr(4, playerInventoryAction.length() - 4); // take the name of the food they requested
                     for (int i = 0; i < static_cast<int>(items.size()); i++) {
-                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 0) { //search through their inventory if the item name matches the request name AND if the request is a food (foodValue > 0)
+                        if (InputHandler::normalizeInput(items[i]->getName()) == foodRequest && items[i]->getFoodValue() > 1) { //search through their inventory if the item name matches the request name AND if the request is a food (foodValue > 0)
+                            std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
                             player.changeFood(items[i]->getFoodValue()); //update their hunger bar
                             player.removeInventoryObject(i); //remove the food
                             player.eatTime();   // passes time for eating action
-                            std::cout << "\nYou ate the " << items[i]->getName() << "!\n";
                             foodFound = true;
                             break; //return to main screen
                         }
@@ -254,32 +254,48 @@ int main()
                     InputHandler::waitForUser();
                 }
 
-                else if (playerInventoryAction == "drink water") {
+                else if (playerInventoryAction.substr(0, 6) == "drink ") {
+                    if (playerInventoryAction == "drink water" || playerInventoryAction == "drink water bucket") {
+                        bool hasBucket = false;
+                        for (Object* item : player.getInventory()) {
+                            if (item->getName() == "Bucket") {
+                                hasBucket = true;
+                                break;
+                            }
+                        }
 
-                    bool hasBucket = false;
+                        if (!hasBucket) {
+                            std::cout << "\nYou do not have a bucket!\n";
+                        }
+                        else if (!bucketFilled) {
+                            std::cout << "\nYour bucket is empty!\n";
+                        }
+                        else {
+                            player.changeWater(40);
+                            bucketFilled = false;
+                            player.drinkTime();   // passes time for drinking action
 
-                    for (Object* item : player.getInventory()) {
-                        if (item->getName() == "Bucket") {
-                            hasBucket = true;
-                            break;
+                            std::cout << "\nYou drank the water!\n";
+                            std::cout << "Your thirst has been restored!\n";
+                        }
+                    } else {
+                        bool drinkFound = false;
+                        std::string drinkRequest = playerInventoryAction.substr(6, playerInventoryAction.length() - 6); // take the name of the drink they requested
+                        for (int i = 0; i < static_cast<int>(items.size()); i++) {
+                            if (InputHandler::normalizeInput(items[i]->getName()) == drinkRequest && items[i]->getFoodValue() == 1) { //search through their inventory if the item name matches the request name AND if the request is a drink (foodValue == 1)
+                                std::cout << "\nYou drank the " << items[i]->getName() << "!\n";
+                                player.changeWater(30); //update their water bar
+                                player.removeInventoryObject(i); //remove the drink
+                                player.drinkTime();   // passes time for drinking action
+                                drinkFound = true;
+                                break; //return to main screen
+                            }
+                        }
+
+                        if (!drinkFound) {
+                            std::cout << "You don't have the right food.\n"; //let them try again
                         }
                     }
-
-                    if (!hasBucket) {
-                        std::cout << "\nYou do not have a bucket!\n";
-                    }
-                    else if (!bucketFilled) {
-                        std::cout << "\nYour bucket is empty!\n";
-                    }
-                    else {
-                        player.changeWater(40);
-                        bucketFilled = false;
-						player.drinkTime();   // passes time for drinking action
-
-                        std::cout << "\nYou drank the water!\n";
-                        std::cout << "Your thirst has been restored!\n";
-                    }
-
                     InputHandler::waitForUser();
                 }
             }
@@ -351,6 +367,10 @@ int main()
                         std::cout << "You have to unlock this door to access this location, try again" << std::endl;
                     } else if (inputLocation == World::CONSTRUCTION_DEPOT_INTERIOR && Time::getDay() < 10) { //if it's not day 10 yet
                         std::cout << "The construction depot isn't open yet, try again" << std::endl;
+                    } else if (inputLocation == World::WOODED_TRAIL && Time::getDay() < 8) { //if it's not day 8 yet
+                        std::cout << "The trail isn't open for hikers yet, try again later" << std::endl;
+                    } else if (inputLocation == World::NORTH_RIVER_ROAD && Time::getDay() < 5) { //if it's not day 5 yet
+                        std::cout << "The opening isn't big enough, try again later" << std::endl;
                     } else {
                         player.moveTime(world->findLocation(player.getCurrentLocation())->getIndoors()); // passes time for moving action, indoors determined by INITIAL location
                         player.setCurrentLocation(inputLocation);

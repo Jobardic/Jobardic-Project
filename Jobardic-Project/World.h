@@ -76,6 +76,22 @@ public:
 		TOWN_PARK,
 		TOWN_GARDEN,
 		WATER_WELL,
+		FENCE_OPENING,
+		NORTH_RIVER_ROAD,
+		TWELVE_RIVER_ROAD_FRONT_DOOR,
+		RIVER,
+		ELEVEN_RIVER_ROAD_FRONT_DOOR,
+		SOUTH_RIVER_ROAD,
+		TWENTY_TWO_RIVER_ROAD_FRONT_DOOR,
+		TWENTY_THREE_RIVER_ROAD_FRONT_DOOR,
+		CEMETARY,
+		TRAIL_ENTRANCE,
+		WOODED_TRAIL,
+		KELSEY_LANE,
+		THREE_KELSEY_LANE_FRONT_DOOR,
+		FOUR_KELSEY_LANE_FRONT_DOOR,
+		NINE_KELSEY_LANE_FRONT_DOOR,
+		TEN_KELSEY_LANE_FRONT_DOOR,
 
 		INVALID_LOCATION
 	};
@@ -138,7 +154,23 @@ private:
 		{"arcade alley", ARCADE_ALLEY},
 		{"town park", TOWN_PARK},
 		{"town garden", TOWN_GARDEN},
-		{"water well", WATER_WELL }, { "well", WATER_WELL }, {"water", WATER_WELL }, {"ww", WATER_WELL }
+		{"water well", WATER_WELL }, { "well", WATER_WELL }, {"water", WATER_WELL }, {"ww", WATER_WELL },
+		{"fence opening", FENCE_OPENING },
+		{ "north river road", NORTH_RIVER_ROAD },
+		{ "twelve river road front door", TWELVE_RIVER_ROAD_FRONT_DOOR },
+		{ "river", RIVER },
+		{ "eleven river road front door", ELEVEN_RIVER_ROAD_FRONT_DOOR },
+		{ "south river road", SOUTH_RIVER_ROAD },
+		{ "22 river road front door", TWENTY_TWO_RIVER_ROAD_FRONT_DOOR },
+		{ "23 river road front door", TWENTY_THREE_RIVER_ROAD_FRONT_DOOR },
+		{ "cemetary", CEMETARY },
+		{ "trail entrance", TRAIL_ENTRANCE },
+		{ "wooded trail", WOODED_TRAIL },
+		{ "kelsey lane", KELSEY_LANE },
+		{ "3 kelsey lane front door", THREE_KELSEY_LANE_FRONT_DOOR },
+		{ "4 kelsey lane front door", FOUR_KELSEY_LANE_FRONT_DOOR },
+		{ "9 kelsey lane front door", NINE_KELSEY_LANE_FRONT_DOOR },
+		{ "10 kelsey lane front door", TEN_KELSEY_LANE_FRONT_DOOR },
 	};
 
 	std::unordered_map<LOCATION_ENUMS, std::vector<LOCATION_ENUMS>> locationConnectionsMap;
