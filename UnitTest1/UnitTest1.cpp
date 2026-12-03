@@ -6,6 +6,7 @@
 #include "../Jobardic-Project/StoryEvent.h"
 #include "../Jobardic-Project/World.h"
 #include "../Jobardic-Project/EventManager.h"
+#include "../Jobardic-Project/Character.h"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
@@ -221,6 +222,71 @@ namespace UnitTest1
 
 		}
 
+		TEST_METHOD(PASSING_TIME_METHOD) {
+
+			int day = Time::getDay();
+			int hour = Time::getHour();
+			int minute = Time::getMinute();
+			int previousTime;
+			int newTime;
+			
+			previousTime = (Time::getDay() * 24 * 60) + (Time::getHour() * 60) + Time::getMinute();
+			Time::passTime(30, 63);
+			newTime = (Time::getDay() * 24 * 60) + (Time::getHour() * 60) + Time::getMinute();
+			Assert::AreEqual(newTime, previousTime + 1863);
+			Assert::IsTrue(day < Time::getDay());
+
+		}
+		TEST_METHOD(RESETTING_TIME_METHOD) {
+			Time::resetTime();
+			int day = Time::getDay();
+			int hour = Time::getHour();
+			int minute = Time::getMinute();
+			int previousTime;
+			int newTime;
+
+			Time::passTime(1, 0);
+			Time::resetTime();
+
+			Assert::AreEqual(day,Time::getDay());
+			Assert::AreEqual(hour, Time::getHour());
+			Assert::AreEqual(minute, Time::getMinute());
+
+		}
+
+		TEST_METHOD(CHANGE_FOOD_METHOD) {
+			Character test_player(World::INITIAL_LOCATION);
+
+			int initialFood = test_player.getFood();
+
+			if (!(initialFood > 0) || !(initialFood <= 100)) {
+				Assert::Fail(L"Food resource value not properly set on character creation");
+			}
+			else if (initialFood == 0)
+			{
+				Assert::Fail(L"Food resource value starting at 0 on character creation, which is not intended behavior");
+			}
+
+
+			test_player.changeFood(3);
+
+			if (initialFood <= 97) {
+				Assert::IsTrue(test_player.getFood() == initialFood + 3);
+			}
+			else
+			{
+				Assert::IsTrue(test_player.getFood() == 100);
+			}
+
+			test_player.changeFood(-3);
+			Assert::IsTrue(test_player.getFood() == initialFood);
+
+			test_player.changeFood(-1000);
+			Assert::IsTrue(test_player.getFood() == 0);
+
+			test_player.changeFood(1000);
+			Assert::IsTrue(test_player.getFood() == 100);
+		}
 
 
 
