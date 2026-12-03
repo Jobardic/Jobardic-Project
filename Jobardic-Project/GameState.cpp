@@ -41,8 +41,8 @@ GameStates GameState::gameStateTest(std::string userInput) {
 				OutputDebugStringA("boink");
 			}
 			else {
-				std::cout << "Please chooose a valid option.\n";
-				std::this_thread::sleep_for(std::chrono::seconds(10));
+				std::cout << "Please choose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(3));
 			}
 
 		}
@@ -74,8 +74,8 @@ GameStates GameState::gameStateTest(std::string userInput) {
 				OutputDebugStringA("boink");
 			}
 			else {
-				std::cout << "Please chooose a valid option.\n";
-				std::this_thread::sleep_for(std::chrono::seconds(10));
+				std::cout << "Please choose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(3));
 			}
 
 		}
@@ -105,8 +105,8 @@ GameStates GameState::testWin(int day) {
 				OutputDebugStringA("bonk");
 			}
 			else {
-				std::cout << "Please chooose a valid option.\n";
-				std::this_thread::sleep_for(std::chrono::seconds(10));
+				std::cout << "Please choose a valid option.\n";
+				std::this_thread::sleep_for(std::chrono::seconds(3));
 			}
 		}
 	} while (gameState == GameStates::Null);
