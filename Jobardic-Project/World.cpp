@@ -67,7 +67,7 @@
 //initializes all locations and objects with their intended data.
 World::World() {
 
-    createLocation(HOME_BEDROOM, "Home Bedroom", "You stand in your bedroom.\nYour bed is slightly disheveled, whay bother making your bed if the moon is really coming down.", true, true, 0.0);
+    createLocation(HOME_BEDROOM, "Home Bedroom", "You stand in your bedroom.\nYour bed is slightly disheveled, why bother making your bed if the moon is really coming down.", true, true, 0.0);
     createLocation(HOME_KITCHEN, "Home Kitchen", "You stand in your kitchen. The stovetop is cracked.", false, true, 0.0);
     createLocation(HOME_LIVINGROOM, "Home Living Room", "You stand in your living room. A fine layer of dust is collecting on the coffee table.", false, true, 0.0);
     createLocation(HOME_BATHROOM, "Home Bathroom", "You stand in your bathroom. The sink doesn't work.", false, true, 0.0);
