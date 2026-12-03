@@ -392,6 +392,9 @@ int main()
 			    std::cout << "You have run out of energy and can no longer continue your journey." << std::endl;
 			    break;
 		    }
+            if (Time::getDay() == 30) {
+                gameState = GameStates::Win;
+            }
         } while (gameState == GameStates::Running);
 
         if (gameState == GameStates::Restart) {
