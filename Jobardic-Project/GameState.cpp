@@ -90,6 +90,7 @@ GameStates GameState::testWin(int day) {
 	GameStates gameState = GameStates::Null;
 	do {
 		if (day == 30) {
+			system("cls");
 			std::cout << "\033[1m\033[4mCongratulations!\033[0m\n\nYou have made it to the end of the demo but, the threat of the moon still looms overhead. \nIs survival even possible?\n\n";
 			std::cout << "Restart or Quit?\n\n";
 
